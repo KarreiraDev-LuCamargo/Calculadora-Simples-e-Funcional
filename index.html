@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+ <!-- Configurações básicas -->
+<html lang="pt-BR">
+    <!--Metarquivos -->
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Language" content="pt-BR" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- SEO -->
+  <title>Calculadora Simples | KarreiraDev-LuCamargo</title>
+  <meta name="description" content="Calculadora simples desenvolvida com HTML5, CSS3 (Grid Layout) e JavaScript. Projeto de treino com foco em responsividade, interatividade e tema dark/light." />
+  <meta name="keywords" content="Calculadora, JavaScript, CSS Grid, Frontend, Projeto, HTML, CSS, Dark Mode, Light Mode" />
+  <meta name="author" content="Luciano Camargo - KarreiraDev-Frontend" />
+
+  <!-- Social Media (Open Graph) -->
+  <meta property="og:title" content="Calculadora Simples | KarreiraDev-Frontend" />
+  <meta property="og:description" content="Uma calculadora web moderna em HTML, CSS Grid e JavaScript, com suporte a dark/light mode." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://SEU-USUARIO.github.io/calculadora-simples/" />
+  <meta property="og:image" content="https://SEU-USUARIO.github.io/calculadora-simples/assets/preview.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora Simples | KarreiraDev-Frontend" />
+  <meta name="twitter:description" content="Calculadora web com layout em Grid e eventos JS, tema dark/light. Desenvolvido por Luciano Camargo." />
+  <meta name="twitter:image" content="https://github.com/KarreiraDev-LuCamargo/" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="57x57" href="favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+<link rel="manifest" href="favicon/manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="favicon/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+
+  <!-- Estilos -->
+   <link rel="stylesheet" href="reset.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="calculator.css">
+
+    
+
+  <!-- Google Fonts (opcional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header>
+    <img src="logo-KDLC.png" alt="Logo" />
+    <h1>Calculadora Simples</h1>
+    <button id="theme-toggle">🌙</button>
+    <a href="about.html" style="color:white; text-decoration:none; margin-left:20px;">← Voltar</a>
+  </header>
+
+  <main>
+    <div style="margin: 0 auto; max-width: 900px;" class="calculator">
+        <img style="margin: 0 auto;" src="logo-KDLC.png" width="150px" alt="logo"><br>
+      <div class="display" id="display"></div>
+        <div class="buttons">
+            <button class="button light-gray" onclick="clearDisplay()">C</button>
+            <button class="button light-gray" onclick="appendOperator('%')">%</button>
+            <button class="button light-gray" onclick="appendOperator('.')">.</button>
+            <button class="button orange" onclick="appendOperator('/')">/</button>
+            <button class="button dark-gray" onclick="appendNumber('7')">7</button>
+            <button class="button dark-gray" onclick="appendNumber('8')">8</button>
+            <button class="button dark-gray" onclick="appendNumber('9')">9</button>
+            <button class="button orange" onclick="appendOperator('*')">*</button>
+            <button class="button dark-gray" onclick="appendNumber('4')">4</button>
+            <button class="button dark-gray" onclick="appendNumber('5')">5</button>
+            <button class="button dark-gray" onclick="appendNumber('6')">6</button>
+            <button class="button orange" onclick="appendOperator('-')">-</button>
+            <button class="button dark-gray" onclick="appendNumber('1')">1</button>
+            <button class="button dark-gray" onclick="appendNumber('2')">2</button>
+            <button class="button dark-gray" onclick="appendNumber('3')">3</button>
+            <button class="button orange" onclick="appendOperator('+')">+</button>
+            <button class="button dark-gray wide" onclick="appendNumber('0')">0</button>
+            <button class="button orange" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Luciano Camargo - KarreiraDev-Frontend</p>
+  </footer>
+<!-- Script -->
+     <script src="calc.js"></script>
+    
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      themeToggle.textContent =
+        document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
+    });
+  </script>
+</body>
+</html>
